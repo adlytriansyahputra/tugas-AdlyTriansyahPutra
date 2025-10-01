@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Input di Luar Kotak</title>
+  <style>
+    .container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      margin: 100px auto;
+      background-color: #f0f0f0;
+      border: 2px solid #ccc;
+    }
+
+    /* Kotak utama */
+    .box {
+      width: 100%;
+      height: 100%;
+      background-color: #dce6f1;
+      position: relative;
+    }
+
+    /* Input di atas kotak */
+    .input-top {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Input di kanan kotak */
+    .input-right {
+      position: absolute;
+      top: 50%;
+      right: -160px;
+      transform: translateY(-50%);
+    }
+
+    /* Input di bawah kotak */
+    .input-bottom {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Input di kiri kotak */
+    .input-left {
+      position: absolute;
+      top: 50%;
+      left: -160px;
+      transform: translateY(-50%);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <input type="text" class="input-top" placeholder="Input di atas">
+    <input type="text" class="input-right" placeholder="Input di kanan">
+    <input type="text" class="input-bottom" placeholder="Input di bawah">
+    <input type="text" class="input-left" placeholder="Input di kiri">
+
+    <div class="box">
+      <p style="text-align:center; padding-top:80px;">Ini adalah kotak utama</p>
+    </div>
+  </div>
+  <script>
+    const inputTop = document.querySelector('.input-top');
+const inputRight = document.querySelector('.input-right');
+const inputBottom = document.querySelector('.input-bottom');
+const inputLeft = document.querySelector('.input-left');
+const output = document.getElementById('output');
+
+function updateOutput() {
+  output.innerHTML = `
+    Atas: ${inputTop.value.trim() || '-'}<br>
+    Kanan: ${inputRight.value.trim() || '-'}<br>
+    Bawah: ${inputBottom.value.trim() || '-'}<br>
+    Kiri: ${inputLeft.value.trim() || '-'}
+  `;
+}
+
+[inputTop, inputRight, inputBottom, inputLeft].forEach(input => {
+  input.addEventListener('input', updateOutput);
+});
+
+// Initialize output
+updateOutput();
+  </script>
+
+</body>
+</html>

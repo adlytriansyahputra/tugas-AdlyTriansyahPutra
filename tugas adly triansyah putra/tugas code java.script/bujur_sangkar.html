@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Bujur Sangkar</title>
+  <script type="text/javascript">
+    function hitungluaskeliling() {
+      let sisi = parseFloat(document.getElementById("sisi").value);
+
+      // Validasi input
+      if (isNaN(sisi) || sisi <= 0) {
+        alert("Masukkan angka yang valid untuk sisi!");
+        return;
+      }
+
+      // Hitung luas dan keliling
+      let luas = sisi * sisi;
+      let keliling = 4 * sisi;
+
+      // Tampilkan hasil
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      // Gambar bujur sangkar
+      gambarBujurSangkar(sisi);
+    }
+
+    function gambarBujurSangkar(sisi) {
+      const canvas = document.getElementById("gambarBujurSangkar");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Skala agar bujur sangkar muat di canvas
+      const skala = 10;
+      let panjangSisi = sisi * skala;
+
+      // Batas maksimum sisi
+      if (panjangSisi > 250) panjangSisi = 250;
+
+      // Hitung posisi agar bujur sangkar di tengah
+      let startX = (canvas.width - panjangSisi) / 2;
+      let startY = (canvas.height - panjangSisi) / 2;
+
+      // Gambar bujur sangkar
+      ctx.beginPath();
+      ctx.rect(startX, startY, panjangSisi, panjangSisi);
+      ctx.fillStyle = "#87CEEB"; // Biru langit
+      ctx.fill();
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+    }
+
+    window.onload = function () {
+      // Gambar default saat halaman dimuat
+      gambarBujurSangkar(5);
+    };
+  </script>
+</head>
+<body>
+  <form onsubmit="return false">
+    <h4>Menghitung Luas dan Keliling Bujur Sangkar</h4>
+    <table>
+      <tr>
+        <td>Sisi</td>
+        <td>:</td>
+        <td><input type="text" id="sisi" name="sisi"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" name="luas" disabled size="8"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" name="keliling" disabled size="8"></td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <input type="button" value="Hitung Luas & Keliling" onclick="hitungluaskeliling()">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <h4>Gambar Bujur Sangkar</h4>
+  <canvas id="gambarBujurSangkar" width="300" height="300" style="border:1px solid #000;"></canvas>
+</body>
+</html>

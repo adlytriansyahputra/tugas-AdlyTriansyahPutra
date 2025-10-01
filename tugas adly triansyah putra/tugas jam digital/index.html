@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaksel Clock</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fef9f4;
+      --text-color: #2d2d2d;
+      --accent-color: #cdb4db;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .clock-container {
+      background: #ffffff;
+      padding: 40px 60px;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .clock {
+      font-size: 4em;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--accent-color);
+    }
+
+    .date {
+      margin-top: 10px;
+      font-size: 1em;
+      color: #888;
+      font-weight: 400;
+    }
+
+    @media (max-width: 500px) {
+      .clock {
+        font-size: 2.5em;
+      }
+
+      .clock-container {
+        padding: 30px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date">Senin, 1 Oktober 2025</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const months = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const dayName = days[now.getDay()];
+      const date = now.getDate();
+      const month = months[now.getMonth()];
+      const year = now.getFullYear();
+      document.getElementById('date').textContent = `${dayName}, ${date} ${month} ${year}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>

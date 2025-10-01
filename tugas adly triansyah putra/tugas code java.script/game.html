@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Snake – Apel Mode</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; }
+    canvas { border: 2px solid #2c3e50; margin-top: 10px; background-color: #ecf0f1; }
+    #skor { font-size: 18px; margin-top: 10px; }
+    #restart { margin-top: 10px; padding: 8px 16px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+  <h2>🐍 Game Snake – Apel Mode</h2>
+  <div id="skor">Skor: 0 | Pelindung: 1</div>
+  <button id="restart">Mulai Ulang</button>
+  <canvas id="ruang" width="500" height="500"></canvas>
+
+  <audio id="eatSound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+  <audio id="hitSound" src="https://www.soundjay.com/button/beep-10.wav"></audio>
+
+  <script>
+    $(document).ready(function () {
+      var ruang = $("#ruang")[0];
+      var ctx = ruang.getContext("2d");
+      var lebar = ruang.width;
+      var tinggi = ruang.height;
+      var cw = 20;
+      var tekan;
+      var makanan;
+      var nilai;
+      var array_ular;
+      var game_loop;
+      var kecepatan = 100;
+      var pelindung = 1;
+
+      // Gambar apel
+      var imgApel = new Image();
+      imgApel.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/32px-Red_Apple.jpg";
+
+      function init() {
+        tekan = "right";
+        create_snake();
+        create_makanan();
+        nilai = 0;
+        kecepatan = 100;
+        pelindung = 1;
+        updateSkor();
+        clearInterval(game_loop);
+        game_loop = setInterval(paint, kecepatan);
+      }
+
+      function updateSkor() {
+        $("#skor").text("Skor: " + nilai + " | Pelindung: " + pelindung);
+      }
+
+      function create_snake() {
+        var length = 5;
+        array_ular = [];
+        for (var i = length - 1; i >= 0; i--) {
+          array_ular.push({ x: i, y: 0 });
+        }
+      }
+
+      function create_makanan() {
+        makanan = {
+          x: Math.floor(Math.random() * (lebar / cw)),
+          y: Math.floor(Math.random() * (tinggi / cw))
+        };
+      }
+
+      function paint() {
+        ctx.clearRect(0, 0, lebar, tinggi);
+
+        // Grid background
+        ctx.strokeStyle = "#bdc3c7";
+        for (let x = 0; x < lebar; x += cw) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, tinggi);
+          ctx.stroke();
+        }
+        for (let y = 0; y < tinggi; y += cw) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(lebar, y);
+          ctx.stroke();
+        }
+
+        var nx = array_ular[0].x;
+        var ny = array_ular[0].y;
+        if (tekan == "right") nx++;
+        else if (tekan == "left") nx--;
+        else if (tekan == "up") ny--;
+        else if (tekan == "down") ny++;
+
+        var tabrakDinding = nx < 0 || nx >= lebar / cw || ny < 0 || ny >= tinggi / cw;
+        var tabrakTubuh = cek_tabrakan(nx, ny, array_ular);
+
+        if (tabrakDinding || tabrakTubuh) {
+          if (pelindung > 0) {
+            pelindung--;
+            document.getElementById("hitSound").play();
+            nx = Math.floor(lebar / cw / 2);
+            ny = Math.floor(tinggi / cw / 2);
+            updateSkor();
+          } else {
+            document.getElementById("hitSound").play();
+            init();
+            return;
+          }
+        }
+
+        if (nx == makanan.x && ny == makanan.y) {
+          var ekor = { x: nx, y: ny };
+          nilai++;
+          document.getElementById("eatSound").play();
+          updateSkor();
+          create_makanan();
+
+          if (nilai % 5 == 0 && kecepatan > 30) {
+            kecepatan -= 6;
+            clearInterval(game_loop);
+            game_loop = setInterval(paint, kecepatan);
+          }
+        } else {
+          var ekor = array_ular.pop();
+          ekor.x = nx;
+          ekor.y = ny;
+        }
+
+        array_ular.unshift(ekor);
+
+        for (var i = 0; i < array_ular.length; i++) {
+          var c = array_ular[i];
+          if (i == 0) {
+            paint_cell(c.x, c.y, "#2ecc71", true); // kepala
+          } else {
+            paint_cell(c.x, c.y, "#1abc9c", false); // tubuh
+          }
+        }
+
+        // Gambar apel sebagai makanan
+        ctx.drawImage(imgApel, makanan.x * cw, makanan.y * cw, cw, cw);
+      }
+
+      function paint_cell(x, y, color, isHead) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x * cw, y * cw, cw, cw);
+        ctx.strokeStyle = "#ecf0f1";
+        ctx.strokeRect(x * cw, y * cw, cw, cw);
+
+        if (isHead) {
+          ctx.fillStyle = "#000";
+          let eyeSize = cw / 4;
+          let offset = cw / 6;
+          let px = x * cw;
+          let py = y * cw;
+
+          if (tekan == "right" || tekan == "left") {
+            ctx.beginPath();
+            ctx.arc(px + offset, py + offset, eyeSize / 2, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(px + cw - offset, py + offset, eyeSize / 2, 0, 2 * Math.PI);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(px + offset, py + offset, eyeSize / 2, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(px + offset, py + cw - offset, eyeSize / 2, 0, 2 * Math.PI);
+            ctx.fill();
+          }
+        }
+      }
+
+      function cek_tabrakan(x, y, array) {
+        for (var i = 0; i < array.length; i++) {
+          if (array[i].x == x && array[i].y == y) return true;
+        }
+        return false;
+      }
+
+      $(document).keydown(function (e) {
+        var key = e.which;
+        if ([37, 38, 39, 40].includes(key)) e.preventDefault();
+        if (key == 37 && tekan != "right") tekan = "left";
+        else if (key == 38 && tekan != "down") tekan = "up";
+        else if (key == 39 && tekan != "left") tekan = "right";
+        else if (key == 40 && tekan != "up") tekan = "down";
+      });
+
+      $("#restart").click(function () {
+        init();
+      });
+
+      init();
+    });
+  </script>
+</body>
+</html>

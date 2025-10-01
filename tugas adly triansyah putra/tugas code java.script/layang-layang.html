@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Layang-Layang</title>
+  <script type="text/javascript">
+    function hitungluaskeliling() {
+      let d1 = parseFloat(document.getElementById("diagonal1").value);
+      let d2 = parseFloat(document.getElementById("diagonal2").value);
+      let sisi1 = parseFloat(document.getElementById("sisi1").value);
+      let sisi2 = parseFloat(document.getElementById("sisi2").value);
+
+      // Validasi input
+      if (isNaN(d1) || isNaN(d2) || isNaN(sisi1) || isNaN(sisi2) || d1 <= 0 || d2 <= 0 || sisi1 <= 0 || sisi2 <= 0) {
+        alert("Masukkan angka yang valid untuk semua nilai!");
+        return;
+      }
+
+      // Hitung luas dan keliling
+      let luas = 0.5 * d1 * d2;
+      let keliling = 2 * (sisi1 + sisi2);
+
+      // Tampilkan hasil
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      // Gambar layang-layang
+      gambarLayangLayang(d1, d2);
+    }
+
+    function gambarLayangLayang(d1, d2) {
+      const canvas = document.getElementById("gambarLayangLayang");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Skala agar muat di canvas
+      const skala = 2;
+      let scaledD1 = d1 * skala;
+      let scaledD2 = d2 * skala;
+
+      // Batasi ukuran maksimal
+      if (scaledD1 > 250) scaledD1 = 250;
+      if (scaledD2 > 250) scaledD2 = 250;
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+
+      const x1 = centerX;
+      const y1 = centerY - scaledD2 / 2;
+
+      const x2 = centerX + scaledD1 / 2;
+      const y2 = centerY;
+
+      const x3 = centerX;
+      const y3 = centerY + scaledD2 / 2;
+
+      const x4 = centerX - scaledD1 / 2;
+      const y4 = centerY;
+
+      // Gambar layang-layang
+      ctx.beginPath();
+      ctx.moveTo(x1, y1); // atas
+      ctx.lineTo(x2, y2); // kanan
+      ctx.lineTo(x3, y3); // bawah
+      ctx.lineTo(x4, y4); // kiri
+      ctx.closePath();
+
+      ctx.fillStyle = "#FFB6C1"; // pink muda
+      ctx.fill();
+      ctx.strokeStyle = "#000000";
+      ctx.stroke();
+    }
+
+    window.onload = function () {
+      // Gambar awal saat halaman dibuka
+      gambarLayangLayang(60, 40);
+    };
+  </script>
+</head>
+<body>
+  <form onsubmit="return false">
+    <h4>Menghitung Luas dan Keliling Layang-Layang</h4>
+    <table>
+      <tr>
+        <td>Diagonal 1</td>
+        <td>:</td>
+        <td><input type="text" id="diagonal1" name="diagonal1"></td>
+      </tr>
+      <tr>
+        <td>Diagonal 2</td>
+        <td>:</td>
+        <td><input type="text" id="diagonal2" name="diagonal2"></td>
+      </tr>
+      <tr>
+        <td>Sisi 1</td>
+        <td>:</td>
+        <td><input type="text" id="sisi1" name="sisi1"></td>
+      </tr>
+      <tr>
+        <td>Sisi 2</td>
+        <td>:</td>
+        <td><input type="text" id="sisi2" name="sisi2"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" name="luas" disabled size="8"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" name="keliling" disabled size="8"></td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <input type="button" value="Hitung Luas & Keliling" onclick="hitungluaskeliling()">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <h4>Gambar Layang-Layang</h4>
+  <canvas id="gambarLayangLayang" width="300" height="300" style="border:1px solid #000;"></canvas>
+</body>
+</html>

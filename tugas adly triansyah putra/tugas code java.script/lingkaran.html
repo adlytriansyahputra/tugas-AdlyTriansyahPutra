@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Lingkaran</title>
+  <script type="text/javascript">
+    function hitungluaskeliling() {
+      let jari = parseFloat(document.getElementById("jari").value);
+
+      if (isNaN(jari) || jari <= 0) {
+        alert("Masukkan nilai jari-jari yang valid!");
+        return;
+      }
+
+      let luas = Math.PI * jari * jari;
+      let keliling = 2 * Math.PI * jari;
+
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      gambarLingkaran(jari);
+    }
+
+    function gambarLingkaran(jari) {
+      const canvas = document.getElementById("gambarLingkaran");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const skala = 5;
+      const radius = Math.min(jari * skala, 140); 
+
+      ctx.beginPath();
+      ctx.arc(canvas.width / 2, canvas.height / 2, radius, 0, 2 * Math.PI);
+      ctx.fillStyle = "#ADD8E6";
+      ctx.fill();
+      ctx.strokeStyle = "#000000";
+      ctx.stroke();
+    }
+
+    window.onload = function () {
+  
+      gambarLingkaran(10);
+    };
+  </script>
+</head>
+<body>
+  <form onsubmit="return false">
+    <h4>Menghitung Luas dan Keliling Lingkaran</h4>
+    <table>
+      <tr>
+        <td>Jari-jari</td>
+        <td>:</td>
+        <td><input type="text" id="jari" name="jari"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" name="luas" disabled="true" size="8"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" name="keliling" disabled="true" size="8"></td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <input type="button" value="Hitung Luas & Keliling" onClick="hitungluaskeliling()">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <h4>Gambar Lingkaran</h4>
+  <canvas id="gambarLingkaran" width="300" height="300" style="border:1px solid #000;"></canvas>
+</body>
+</html>

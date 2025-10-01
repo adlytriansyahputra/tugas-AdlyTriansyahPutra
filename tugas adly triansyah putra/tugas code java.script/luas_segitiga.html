@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Persegi Panjang</title>
+  <script type="text/javascript">
+    function hitungluaskeliling(p, l) {
+      let panjang = p ?? parseFloat(document.getElementById("panjang").value);
+      let lebar = l ?? parseFloat(document.getElementById("lebar").value);
+
+      let luas = panjang * lebar;
+      let keliling = 2 * (panjang + lebar);
+
+      document.getElementById("panjang").value = panjang;
+      document.getElementById("lebar").value = lebar;
+      document.getElementById("luas").value = luas;
+      document.getElementById("keliling").value = keliling;
+
+      gambarSegitigaDariLuasKeliling(luas, keliling);
+    }
+
+    function acakPanjangLebar() {
+      let panjang = Math.floor(Math.random() * 50) + 10; 
+      let lebar = Math.floor(Math.random() * 50) + 10;  
+      hitungluaskeliling(panjang, lebar);
+    }
+
+    function gambarSegitigaDariLuasKeliling(luas, keliling) {
+      const canvas = document.getElementById("segitigaDinamis");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height); 
+
+      const maxBase = 180;
+      const maxHeight = 150;
+
+      let base = Math.min(Math.sqrt(luas * 2), maxBase);
+      let height = (2 * luas) / base;
+      height = Math.min(height, maxHeight);
+
+      const centerX = canvas.width / 2;
+      const topY = 10;
+
+      ctx.beginPath();
+      ctx.moveTo(centerX, topY);
+      ctx.lineTo(centerX - base / 2, topY + height);
+      ctx.lineTo(centerX + base / 2, topY + height); 
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = "#FFA07A";
+      ctx.fill();
+    }
+
+    window.onload = function () {
+      acakPanjangLebar(); 
+    }
+  </script>
+</head>
+<body>
+  <form onsubmit="return false">
+    <h4>Menghitung Luas dan Keliling Persegi Panjang</h4>
+    <table>
+      <tr>
+        <td>Panjang</td>
+        <td>:</td>
+        <td><input type="text" id="panjang" name="panjang"></td>
+      </tr>
+      <tr>
+        <td>Lebar</td>
+        <td>:</td>
+        <td><input type="text" id="lebar" name="lebar"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" name="luas" disabled="true" size="5"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" name="keliling" disabled="true" size="5"></td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <input type="button" value="Hitung Luas & Keliling" onclick="hitungluaskeliling()">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <h4>Segitiga Berdasarkan Luas dan Keliling</h4>
+  <canvas id="segitigaDinamis" width="200" height="200" style="border:1px solid #000;"></canvas>
+
+</body>
+</html>

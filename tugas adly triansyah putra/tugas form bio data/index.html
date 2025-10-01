@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Biodata</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f7fa;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #4caf50;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .result {
+      margin-top: 30px;
+      background-color: #e8f5e9;
+      padding: 20px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .result p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Form Biodata Siswa</h2>
+
+  <form id="biodataForm">
+    <label for="nama">Nama Lengkap:</label>
+    <input type="text" id="nama" name="nama" required>
+
+    <label for="kelas">Kelas:</label>
+    <input type="text" id="kelas" name="kelas" required>
+
+    <label for="jurusan">Jurusan:</label>
+    <select id="jurusan" name="jurusan" required>
+      <option value="">-- Pilih Jurusan --</option>
+      <option value="Perkantoran">Perkantoran</option>
+      <option value="Akl">Akl</option>
+      <option value="Pemasaran">Pemasaran</option>
+      <option value="Teknik Komputer Jaringa">Teknik Komputer Jaringan</option>
+      <option value="Pplg">Pplg</option>
+    </select>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <div class="result" id="result" style="display: none;">
+    <h3>Hasil Biodata:</h3>
+    <p><strong>Nama:</strong> <span id="outputNama"></span></p>
+    <p><strong>Kelas:</strong> <span id="outputKelas"></span></p>
+    <p><strong>Jurusan:</strong> <span id="outputJurusan"></span></p>
+  </div>
+
+  <script>
+    document.getElementById("biodataForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // mencegah reload halaman
+
+      const nama = document.getElementById("nama").value;
+      const kelas = document.getElementById("kelas").value;
+      const jurusan = document.getElementById("jurusan").value;
+
+      document.getElementById("outputNama").textContent = nama;
+      document.getElementById("outputKelas").textContent = kelas;
+      document.getElementById("outputJurusan").textContent = jurusan;
+
+      document.getElementById("result").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>

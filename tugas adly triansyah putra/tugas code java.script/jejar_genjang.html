@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Jajar Genjang</title>
+  <script type="text/javascript">
+    function hitungluaskeliling() {
+      let alas = parseFloat(document.getElementById("alas").value);
+      let tinggi = parseFloat(document.getElementById("tinggi").value);
+      let sisiMiring = parseFloat(document.getElementById("sisiMiring").value);
+
+      // Validasi input
+      if (isNaN(alas) || isNaN(tinggi) || isNaN(sisiMiring) || alas <= 0 || tinggi <= 0 || sisiMiring <= 0) {
+        alert("Masukkan angka yang valid untuk alas, tinggi, dan sisi miring!");
+        return;
+      }
+
+      // Hitung luas dan keliling
+      let luas = alas * tinggi;
+      let keliling = 2 * (alas + sisiMiring);
+
+      // Tampilkan hasil
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      // Gambar jajar genjang
+      gambarJajarGenjang(alas, tinggi);
+    }
+
+    function gambarJajarGenjang(alas, tinggi) {
+      const canvas = document.getElementById("gambarJajarGenjang");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Skala agar muat di canvas
+      const skala = 5;
+      const a = Math.min(alas * skala, 220);
+      const t = Math.min(tinggi * skala, 180);
+      const offset = a / 4; // buat kemiringan
+
+      const startX = 40;
+      const startY = 200;
+
+      // Gambar jajar genjang
+      ctx.beginPath();
+      ctx.moveTo(startX + offset, startY - t);         // Titik kiri atas
+      ctx.lineTo(startX + offset + a, startY - t);     // Titik kanan atas
+      ctx.lineTo(startX + a, startY);                  // Titik kanan bawah
+      ctx.lineTo(startX, startY);                      // Titik kiri bawah
+      ctx.closePath();
+
+      ctx.fillStyle = "#FFD700"; // warna kuning keemasan
+      ctx.fill();
+      ctx.strokeStyle = "#000000";
+      ctx.stroke();
+    }
+
+    window.onload = function () {
+      // Gambar default saat halaman pertama dibuka
+      gambarJajarGenjang(10, 5);
+    };
+  </script>
+</head>
+<body>
+  <form onsubmit="return false">
+    <h4>Menghitung Luas dan Keliling Jajar Genjang</h4>
+    <table>
+      <tr>
+        <td>Alas</td>
+        <td>:</td>
+        <td><input type="text" id="alas" name="alas"></td>
+      </tr>
+      <tr>
+        <td>Tinggi</td>
+        <td>:</td>
+        <td><input type="text" id="tinggi" name="tinggi"></td>
+      </tr>
+      <tr>
+        <td>Sisi Miring</td>
+        <td>:</td>
+        <td><input type="text" id="sisiMiring" name="sisiMiring"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" name="luas" disabled size="8"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" name="keliling" disabled size="8"></td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <input type="button" value="Hitung Luas & Keliling" onclick="hitungluaskeliling()">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <h4>Gambar Jajar Genjang</h4>
+  <canvas id="gambarJajarGenjang" width="300" height="250" style="border:1px solid #000;"></canvas>
+</body>
+</html>

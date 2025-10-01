@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz Interaktif</title>
+    <link rel="stylesheet" href="iwan.css" />
+</head>
+<body>
+  <div class="container">
+    <div id="start-screen" class="screen active">
+      <h1>Quiz Khas INDARUANG</h1>
+      <button id="start-btn" class="btn primary">Mulai Quiz</button>
+    </div>
+
+    <div id="quiz-screen" class="screen hidden">
+      <div class="quiz-header">
+        <div id="question-number" class="question-number">Soal</div>
+      </div>
+      <div class="question-box">
+        <div id="question-text" class="question-text">Pertanyaan</div>
+        <div id="answer-buttons" class="answer-buttons"></div>
+      </div>
+      <div class="navigation-buttons">
+        <button id="prev-btn" class="btn secondary hidden">Sebelumnya</button>
+        <button id="next-btn" class="btn next hidden">Lanjuik</button>
+      </div>
+    </div>
+
+    <div id="result-screen" class="screen hidden">
+      <h2>Hasil Quiz</h2>
+      <p id="score-text"></p>
+      <div id="review" class="review"></div>
+      <button id="start-btn" class="btn primary">Ulang liakk!</button>
+    </div>
+  </div>
+
+   <script src="js.js"></script>
+</body>
+</html>
